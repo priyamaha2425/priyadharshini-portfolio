@@ -1,21 +1,38 @@
 
-  // Mobile Menu Toggle
-  const toggle = document.querySelector(".menu-toggle");
-  const navLinks = document.querySelector(".nav-links");
+const menuToggle = document.getElementById("menuToggle");
+const navLinks = document.getElementById("navLinks");
 
-  toggle.addEventListener("click", () => {
+// Mobile navigation
+menuToggle.addEventListener("click", () => {
     navLinks.classList.toggle("active");
-  });
 
-  // Scroll Button
-  function scrollToSection(id) {
-    document.getElementById(id).scrollIntoView({ behavior: "smooth" });
-  }
+    const icon = menuToggle.querySelector("i");
 
-  // Contact Form
-  function submitForm(event) {
-    event.preventDefault();
-    document.getElementById("formMessage").innerText = 
-      "Thank you! Your message has been sent.";
-    return false;
-  }
+    icon.classList.toggle("fa-bars");
+    icon.classList.toggle("fa-xmark");
+});
+
+// Close menu after clicking a navigation link
+document.querySelectorAll(".nav-links a").forEach(link => {
+    link.addEventListener("click", () => {
+        navLinks.classList.remove("active");
+
+        const icon = menuToggle.querySelector("i");
+        icon.classList.remove("fa-xmark");
+        icon.classList.add("fa-bars");
+    });
+});
+
+// Smooth scrolling
+document.querySelectorAll('a[href^="#"]').forEach(link => {
+    link.addEventListener("click", function(e) {
+        const target = document.querySelector(this.getAttribute("href"));
+
+        if (target) {
+            e.preventDefault();
+            target.scrollIntoView({
+                behavior: "smooth"
+            });
+        }
+    });
+});
